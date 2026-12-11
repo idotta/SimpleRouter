@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Tests and samples only. The packed libraries (src/SimpleRouter, src/SimpleRouter.Avalonia)
+  # are left out on purpose: their PackageReferences become consumers' dependency floors, so
+  # they move by hand, or through a Dependabot security update when an advisory requires it.
+  - package-ecosystem: nuget
+    directories:
+      - /src/SimpleRouter.Tests
+      - /src/samples/Avalonia/SimpleRouter.Avalonia.Demo
+      - /src/samples/Avalonia/SimpleRouter.Avalonia.Demo.Browser
+      - /src/samples/Avalonia/SimpleRouter.Avalonia.Demo.Desktop
+    schedule:
+      interval: weekly
+    groups:
+      nuget-minor-patch:
+        update-types: [minor, patch]
