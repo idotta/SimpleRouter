@@ -11,6 +11,9 @@ updates:
   # Tests and samples only. The packed libraries (src/SimpleRouter, src/SimpleRouter.Avalonia)
   # are left out on purpose: their PackageReferences become consumers' dependency floors, so
   # they move by hand, or through a Dependabot security update when an advisory requires it.
+  # Avalonia is ignored outright: the samples reference SimpleRouter.Avalonia, so Dependabot
+  # reaches its PackageReference through them and would raise the floor anyway. The samples
+  # follow the library's Avalonia version by hand.
   - package-ecosystem: nuget
     directories:
       - /src/SimpleRouter.Tests
@@ -22,3 +25,5 @@ updates:
     groups:
       nuget-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: "Avalonia*"
