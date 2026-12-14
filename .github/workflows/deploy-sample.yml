@@ -5,9 +5,12 @@ on:
     branches:
       - main
       - deploy-avalonia
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
 
 env:
-  PUBLISH_DIR: src/samples/Avalonia/SimpleRouter.Avalonia.Demo.Browser/bin/Release/net8.0/browser-wasm/AppBundle/
+  PUBLISH_DIR: src/samples/Avalonia/SimpleRouter.Avalonia.Demo.Browser/bin/Release/net11.0-browser/publish/wwwroot/
 
 jobs:
   build:
@@ -19,7 +22,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 8.0.x
+        global-json-file: global.json
     - name: 'Install workload: wasm-tools'
       run: dotnet workload install wasm-tools
     - name: 'Publish SimpleRouter.Avalonia.Demo.Browser'
@@ -44,6 +47,7 @@ jobs:
     name: "Deploy SimpleRouter.Avalonia.Demo.Browser to GitHub Pages"
     # Add a dependency to the build job
     needs: build
+    if: github.event_name != 'pull_request'
     
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
     permissions:
